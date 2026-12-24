@@ -1,0 +1,28 @@
+workflows:
+  can-iphone:
+    name: CAN iPhone (imzasiz IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Projeyi hazirla
+        script: |
+          set -e
+          brew install xcodegen
+          xcodegen generate
+      - name: Derle
+        script: |
+          set -e
+          xcodebuild -version
+          xcodebuild -project CAN.xcodeproj -scheme CAN -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: IPA yap
+        script: |
+          set -e
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CAN.app Payload/
+          zip -qry CAN.ipa Payload
+    artifacts:
+      - CAN.ipa
