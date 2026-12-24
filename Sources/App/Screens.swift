@@ -253,7 +253,7 @@ struct WebScreen: UIViewRepresentable {
         let host: String?
         init(host: String?) { self.host = host }
 
-        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
             guard let u = action.request.url else { decisionHandler(.cancel); return }
             let main = action.targetFrame?.isMainFrame ?? true
             if main, u.scheme == "http" || u.scheme == "https", u.host != host {
