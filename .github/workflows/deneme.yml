@@ -1,0 +1,10 @@
+name: Linux denemesi
+on:
+  push:
+permissions: {}
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo tamam
