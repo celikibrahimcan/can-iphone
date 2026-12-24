@@ -1,0 +1,34 @@
+name: CAN
+options:
+  bundleIdPrefix: com.kisisel
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  CAN:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kisisel.can-telefon
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: CAN
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: tr
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: Bilgisayardaki eşleştirme kodunu okutmak için.
+        NSMicrophoneUsageDescription: CAN'a sesli mesaj göndermek için.
+        NSLocalNetworkUsageDescription: Bilgisayarındaki CAN'a bağlanmak için.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
