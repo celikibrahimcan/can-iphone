@@ -1,0 +1,32 @@
+name: iPhone uygulamasini derle
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projeyi hazirla
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Derle
+        run: |
+          set -o pipefail
+          xcodebuild -project CAN.xcodeproj -scheme CAN -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: IPA yap
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CAN.app Payload/
+          zip -qry CAN.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAN-iPhone
+          path: CAN.ipa
+          if-no-files-found: error
